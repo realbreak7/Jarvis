@@ -1,0 +1,16 @@
+Jarvis
+SPDX-License-Identifier: Apache-2.0
+
+This product includes original Jarvis source, documentation, scripts, icons, and
+the Qt/WebEngine application shell.
+
+The project owner selected the Apache License, Version 2.0, for the original
+Jarvis work in this repository. No individual copyright-holder name was recorded
+in the source tree at the time of this release. Redistribution must keep this
+NOTICE file and the LICENSE file.
+
+Third-party components bundled with this repository keep their own licenses.
+See THIRD-PARTY-NOTICES.md. Those components are not relicensed under Apache-2.0.
+
+Model weights, llama.cpp, Qwen TTS runtimes, Ollama models, and the
+computer-use-mcp helper binary are not included.

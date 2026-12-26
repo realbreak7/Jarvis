@@ -1,0 +1,105 @@
+# Maintainer: Jarvis project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Experimental Arch / EndeavourOS package for the public source tree.
+# Build from a checkout:
+#   cd packaging && makepkg -f
+# Users install the release artifact with:
+#   sudo pacman -U ./jarvis-assistant-0.1.0.alpha1-1-any.pkg.tar.zst
+#
+# The package ships application source, launcher, desktop entry, and icons.
+# It does not ship models, credentials, virtualenvs, or user configuration.
+# After installation, the desktop user runs: jarvis-setup
+
+pkgname=jarvis-assistant
+pkgver=0.1.0.alpha1
+pkgrel=1
+pkgdesc='Local-first personal AI desktop assistant (experimental alpha)'
+arch=('any')
+url='https://github.com'
+license=('Apache-2.0')
+depends=(
+  'python'
+  'python-pip'
+  'qt6-webengine'
+  'portaudio'
+  'ffmpeg'
+  'libnotify'
+)
+optdepends=(
+  'ollama: optional chat-image attachment Vision'
+  'tesseract: optional Vision OCR'
+  'tesseract-data-deu: optional German OCR data'
+  'tesseract-data-eng: optional English OCR data'
+  'webrtc-audio-processing-1: optional WebRTC voice activity helper'
+  'libpulse: optional PulseAudio/PipeWire audio playback'
+)
+install=jarvis.install
+options=('!strip' '!debug')
+source=()
+sha256sums=()
+
+package() {
+  local src="$startdir/.."
+  local dest="$pkgdir/usr/lib/jarvis"
+
+  install -d "$dest"
+  tar -C "$src" \
+    --exclude='./.git' \
+    --exclude='./.venv' \
+    --exclude='./.env' \
+    --exclude='./packaging/src' \
+    --exclude='./packaging/pkg' \
+    --exclude='./packaging/*.pkg.tar.*' \
+    --exclude='./packaging/*.pkg.tar.zst' \
+    --exclude='./*.pkg.tar.*' \
+    --exclude='**/__pycache__' \
+    --exclude='**/*.pyc' \
+    --exclude='**/*.so' \
+    --exclude='./.cache' \
+    -cf - . | tar -C "$dest" -xf -
+
+  # Never ship local secrets or model weights even if a checkout contains them.
+  rm -f "$dest/.env"
+  find "$dest" -type f \( -name '*.gguf' -o -name '*.ggml' -o -name '*.safetensors' -o -name '*.onnx' -o -name '*.so' \) -delete
+
+  chmod 755 "$dest/start_jarvis.sh" "$dest/scripts/jarvis-setup.sh" "$dest/scripts/install-desktop.sh" "$dest/scripts/uninstall-desktop.sh" "$dest/scripts/build_webrtc_apm.sh"
+
+  install -d "$pkgdir/usr/bin"
+  ln -s /usr/lib/jarvis/start_jarvis.sh "$pkgdir/usr/bin/jarvis"
+  install -m 755 "$dest/scripts/jarvis-setup.sh" "$pkgdir/usr/bin/jarvis-setup"
+
+  install -d "$pkgdir/usr/share/applications"
+  cat > "$pkgdir/usr/share/applications/jarvis.desktop" <<'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Jarvis
+GenericName=Personal AI Assistant
+Comment=Local-first personal AI assistant
+Exec=/usr/bin/jarvis
+Path=/usr/lib/jarvis
+Icon=jarvis
+Terminal=false
+StartupNotify=true
+StartupWMClass=jarvis
+Categories=Utility;
+Keywords=AI;assistant;chat;voice;local;
+X-GNOME-Autostart-enabled=false
+EOF
+  chmod 644 "$pkgdir/usr/share/applications/jarvis.desktop"
+
+  if [[ -d "$dest/assets/icons/hicolor" ]]; then
+    while IFS= read -r -d '' icon; do
+      rel="${icon#"$dest/assets/icons/hicolor/"}"
+      install -Dm 644 "$icon" "$pkgdir/usr/share/icons/hicolor/$rel"
+    done < <(find "$dest/assets/icons/hicolor" -type f \( -name 'jarvis.png' -o -name 'jarvis.svg' \) -print0)
+  fi
+
+  install -Dm 644 "$src/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm 644 "$src/NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+  install -Dm 644 "$src/THIRD-PARTY-NOTICES.md" "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY-NOTICES.md"
+
+  install -d "$pkgdir/usr/share/doc/$pkgname"
+  install -m 644 "$src/README.md" "$src/CHANGELOG.md" "$src/docs/INSTALL_ARCH.md" "$pkgdir/usr/share/doc/$pkgname/"
+}

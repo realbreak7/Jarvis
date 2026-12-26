@@ -1,0 +1,58 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+API-Keys.env
+**/secrets/
+**/credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local models and runtime data
+*.gguf
+*.ggml
+*.safetensors
+*.onnx
+*.log
+logs/
+recordings/
+screenshots/
+*.wav
+!assets/tts/jarvis_ref.wav
+*.pcm
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.jsonl
+*.pid
+
+# Built locally
+native/*.so
+/vendor/computer-use-mcp/computer-use-mcp
+
+# Local caches and development state
+.cache/
+.grok/
+.codegraph/
+/handoff/
+
+# Local diagnostics and evaluation trees
+/docs/research/
+/docs/benchmarks/
+/docs/perf_audit_latest.json
+/docs/perf_baseline_raw.json
+/eval_qwen3_tts/
+/eval_qwentts_cpp/
+
+# Arch package build artifacts
+packaging/pkg/
+packaging/src/
+packaging/*.pkg.tar.*
+*.pkg.tar.zst
+SHA256SUMS

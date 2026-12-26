@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Jarvis">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12161c"/>
+      <stop offset="55%" stop-color="#0b0e12"/>
+      <stop offset="100%" stop-color="#07090c"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="150" y1="80" x2="360" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#aef4ff"/>
+      <stop offset="45%" stop-color="#19d3e6"/>
+      <stop offset="100%" stop-color="#0e8fa0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#19d3e6" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#19d3e6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#19d3e6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <circle cx="256" cy="220" r="170" fill="url(#glow)"/>
+  <!-- faceted lattice ring -->
+  <g fill="none" stroke="#19d3e6" stroke-opacity="0.35" stroke-width="6" stroke-linejoin="round">
+    <polygon points="256,78 372,146 372,294 256,362 140,294 140,146"/>
+    <polygon points="256,118 340,168 340,272 256,322 172,272 172,168"/>
+  </g>
+  <g fill="none" stroke="#aef4ff" stroke-opacity="0.55" stroke-width="4">
+    <path d="M256 118 L340 168 L340 272 L256 322 L172 272 L172 168 Z"/>
+    <path d="M256 118 L256 322"/>
+    <path d="M172 168 L340 272"/>
+    <path d="M340 168 L172 272"/>
+  </g>
+  <!-- stylized J -->
+  <path fill="url(#cyan)" d="M292 128c0-10-8-18-18-18h-36c-10 0-18 8-18 18v148c0 42-22 66-62 66-10 0-18 9-18 19v10c0 10 8 18 18 18 72 0 134-42 134-113V128z"/>
+  <circle cx="256" cy="220" r="10" fill="#e8fbff"/>
+</svg>

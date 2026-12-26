@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Jarvis
+GenericName=Personal AI Assistant
+Comment=Local-first personal AI assistant
+Exec=@JARVIS_LAUNCHER@
+Path=@JARVIS_ROOT@
+Icon=jarvis
+Terminal=false
+StartupNotify=true
+StartupWMClass=jarvis
+Categories=Utility;
+Keywords=AI;assistant;chat;voice;local;
+X-GNOME-Autostart-enabled=false

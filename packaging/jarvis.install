@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+post_install() {
+  echo "Jarvis is installed as an experimental alpha package."
+  echo "As your desktop user, run: jarvis-setup"
+  echo "Then edit ~/.config/jarvis/.env and launch: jarvis"
+  echo "The package does not start the microphone, audio, or desktop control."
+}
+
+post_upgrade() {
+  post_install
+}

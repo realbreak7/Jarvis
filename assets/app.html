@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script>/* THREE_JS */</script>
+  <style>/* JARVIS_CSS */</style>
+</head>
+<body data-view="core" data-state="boot" data-memory-tab="chats" data-boot="1">
+  <div id="bootOverlay" aria-live="polite">
+    <p id="bootEyebrow">JARVIS</p>
+    <p id="bootMessage">Systems check</p>
+    <button id="bootRetry" type="button" hidden>Erneut versuchen</button>
+  </div>
+  <div id="menuZone" aria-hidden="true"></div>
+  <aside id="sideMenu" aria-label="Navigation">
+    <div class="rail-vernier" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <nav class="menu-nav">
+      <button type="button" data-view-target="core" class="nav-item is-active" title="Core" aria-label="Core">
+        <span class="nav-index" aria-hidden="true">01</span>
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.25" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.4"/></svg>
+        </span>
+        <span class="nav-label">Core</span>
+      </button>
+      <button type="button" data-view-target="chat" class="nav-item" title="Chat" aria-label="Chat">
+        <span class="nav-index" aria-hidden="true">02</span>
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14v8.5H10.2L7 18.2V15.5H5V7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="nav-label">Chat</span>
+      </button>
+      <button type="button" data-view-target="memory" class="nav-item" title="Gedächtnis" aria-label="Gedächtnis">
+        <span class="nav-index" aria-hidden="true">03</span>
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 6.5h10v11H7V6.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9.5h5M9.5 12.5h5M9.5 15.5h3.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+        </span>
+        <span class="nav-label">Gedächtnis</span>
+      </button>
+    </nav>
+    <div class="rail-base" aria-hidden="true">
+      <span class="rail-filament"></span>
+    </div>
+  </aside>
+
+  <main id="coreView" class="view active" aria-label="Jarvis Core" data-layout="centered" data-presentation="closed">
+    <button id="coreControl" type="button" aria-label="Sprachinteraktion starten oder beenden">
+      <div id="coreStage">
+        <div id="coreCanvas" aria-hidden="true"></div>
+        <div class="core-fallback" id="coreFallback" hidden>
+          <div class="core-fallback-lattice" aria-hidden="true"></div>
+        </div>
+        <div class="core-identity">
+          <div class="core-wordmark">JARVIS</div>
+          <div class="core-status" id="coreStatusLabel">Initialisiert</div>
+        </div>
+      </div>
+    </button>
+    <button id="coreStop" class="stop-button" type="button" hidden>Stopp</button>
+    <div id="presentationScan" aria-hidden="true"></div>
+    <aside id="presentationPanel" aria-label="Präsentation" aria-hidden="true">
+      <header class="presentation-header">
+        <span id="presentationLabel">Recherche</span>
+        <button id="presentationClose" type="button" aria-label="Präsentation schließen">×</button>
+      </header>
+      <section id="presentationContent"></section>
+    </aside>
+  </main>
+
+  <main id="chatView" class="view" aria-label="Chat">
+    <header class="view-header">
+      <button class="back" type="button" data-view-target="core" aria-label="Zurück zum Core">←</button>
+      <div class="header-titles">
+        <h1>Chat</h1>
+      </div>
+      <button id="newChat" class="header-action" type="button" title="Neuer Chat" aria-label="Neuer Chat">Neu</button>
+    </header>
+    <section id="conversation" aria-live="polite"></section>
+    <div id="chatStatusBar" class="chat-status" hidden>
+      <span class="chat-status-dot" aria-hidden="true"></span>
+      <span id="chatStatusText"></span>
+    </div>
+    <footer class="chat-composer">
+      <div class="prompt-box" id="promptBox">
+        <div id="attachmentPreview" class="attachment-preview" hidden></div>
+        <textarea id="chatInput" rows="1" placeholder="Nachricht…" aria-label="Nachricht"></textarea>
+        <div class="prompt-actions">
+          <div class="prompt-actions-left">
+            <button class="composer-icon attachment" id="attachmentButton" type="button"
+              title="Bild anhängen" aria-label="Bild anhängen">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M8.5 13.5 11 16l4.5-5.5L19 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="9" cy="9.5" r="1.2" fill="currentColor"/>
+              </svg>
+            </button>
+            <button class="composer-icon search" id="searchToggle" type="button" aria-pressed="false"
+              title="Websuche" aria-label="Websuche">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="prompt-actions-right">
+            <button class="composer-icon microphone" id="chatMicrophone" type="button"
+              title="Spracheingabe" aria-label="Spracheingabe">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <rect x="9" y="3.5" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="reasoning-menu-wrap">
+              <button id="reasoningToggle" class="reasoning-toggle" type="button"
+                title="Reasoning" aria-label="Reasoning" aria-haspopup="menu" aria-expanded="false">
+                <span id="reasoningLabel">M</span>
+              </button>
+              <div id="reasoningMenu" class="reasoning-menu" role="menu" hidden>
+                <button type="button" data-level="low" data-short="L" role="menuitem">Low</button>
+                <button type="button" data-level="medium" data-short="M" role="menuitem" class="active">Medium</button>
+                <button type="button" data-level="high" data-short="H" role="menuitem">High</button>
+              </div>
+            </div>
+            <button id="chatStop" class="stop-button" type="button" hidden>Stopp</button>
+            <button id="chatSend" class="send" type="button" title="Senden" aria-label="Senden">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M12 19V5M12 5l-5.5 5.5M12 5l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <input id="imagePicker" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+  </main>
+
+  <main id="memoryView" class="view" aria-label="Gedächtnis">
+    <header class="view-header">
+      <button class="back" type="button" data-view-target="core" aria-label="Zurück zum Core">←</button>
+      <div class="header-titles">
+        <h1>Gedächtnis</h1>
+        <span id="vaultPath" class="header-meta"></span>
+      </div>
+      <button id="renameChats" class="header-action" type="button" hidden>Chats automatisch benennen</button>
+    </header>
+    <div class="memory-tabs" role="tablist" aria-label="Gedächtnisbereiche">
+      <button type="button" class="memory-tab is-active" role="tab" aria-selected="true" data-memory-tab="chats">Gespräche</button>
+      <button type="button" class="memory-tab" role="tab" aria-selected="false" data-memory-tab="notes">Notizen</button>
+      <button type="button" class="memory-tab" role="tab" aria-selected="false" data-memory-tab="facts">Fakten</button>
+    </div>
+    <div class="memory-toolbar">
+      <input id="memoryQuery" type="search" placeholder="Durchsuchen…" aria-label="Gedächtnis durchsuchen">
+    </div>
+    <section id="memoryPanelChats" class="memory-panel is-active" data-memory-panel="chats" role="tabpanel">
+      <div id="archiveContent" class="archive-content"></div>
+    </section>
+    <section id="memoryPanelNotes" class="memory-panel" data-memory-panel="notes" role="tabpanel" hidden>
+      <div class="memory-split">
+        <div id="memoryGraphNotes" class="memory-graph" aria-label="Notizen-Netz"></div>
+        <div id="memoryNotes" class="memory-content"></div>
+      </div>
+    </section>
+    <section id="memoryPanelFacts" class="memory-panel" data-memory-panel="facts" role="tabpanel" hidden>
+      <div class="memory-split">
+        <div id="memoryGraphFacts" class="memory-graph" aria-label="Fakten-Netz"></div>
+        <div id="memoryFacts" class="memory-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="memoryProposalBanner" class="memory-proposal" hidden role="region" aria-label="Fakt-Freigabe"></div>
+  <div id="errorToast" role="alert"></div>
+  <div id="activityIndicator" aria-live="polite" aria-atomic="true" hidden></div>
+  <script>/* JARVIS_JS */</script>
+</body>
+</html>
